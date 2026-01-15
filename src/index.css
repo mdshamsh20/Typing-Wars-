@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0a0a0c;
+  color: #f8fafc;
+  font-family: 'Outfit', sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Custom Utilities */
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold rounded-xl
+           hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg shadow-primary/20
+           flex items-center justify-center gap-2;
+  }
+  
+  .glass-panel {
+    @apply bg-surface/50 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+}
+
+.text-glow {
+  text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+}
+
+.text-glow-accent {
+  text-shadow: 0 0 10px rgba(244, 63, 94, 0.5);
+}
+
+.game-container {
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #1e1b4b 0%, #0a0a0c 100%);
+}
+
+.word-node {
+  @apply font-mono text-xl font-bold tracking-wider;
+}
+
+.character-correct {
+  @apply text-primary-light;
+  text-shadow: 0 0 8px rgba(129, 140, 248, 0.8);
+}
+
+.character-incorrect {
+  @apply text-error;
+  text-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+/* Base style for characters not yet typed */
+.character-pending {
+  @apply text-gray-500 opacity-60;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-1deg); }
+  75% { transform: translateX(5px) rotate(1deg); }
+}
+
+@keyframes flash-red {
+  0%, 100% { background: transparent; }
+  50% { background: rgba(239, 68, 68, 0.2); }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.shake {
+  animation: shake 0.15s ease-in-out 2;
+}
+
+.damage-flash {
+  animation: flash-red 0.2s ease-in-out 1;
+}
+
+.glitch-text {
+  animation: glitch 0.3s cubic-bezier(.25,.46,.45,.94) both infinite;
+  text-shadow: 2px 0 #ff00c1, -2px 0 #00fff9;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
